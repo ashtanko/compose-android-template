@@ -26,7 +26,7 @@ permissions:
 jobs:
   test_and_apk:
     name: "Host verification (make verify)"
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
 
     permissions:
       contents: read
@@ -38,9 +38,12 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install ripgrep
+        # The self-hosted runner's image has it already (.github/runner/Dockerfile).
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes ripgrep
+          if ! command -v rg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install --yes ripgrep
+          fi
 
       - name: Copy CI gradle.properties
         run: mkdir -p ~/.gradle ; cp .github/ci-gradle.properties ~/.gradle/gradle.properties
@@ -146,6 +149,7 @@ jobs:
 
   instrumented_tests:
     name: "Instrumented tests"
+    # Stays on GitHub's runners: the Android emulator needs KVM and sudo (.github/runner/README.md).
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
