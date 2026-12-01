@@ -44,7 +44,12 @@ FORMAT ?= table
 	dependency-guard-baseline \
 	baseline-profile \
 	tasks \
-	gradle-version
+	gradle-version \
+	ci-runner-up \
+	ci-runner-down \
+	ci-runner-logs \
+	ci-runner-status \
+	ci-runner-remove
 
 help:
 	@echo "Usage: make <target> [GRADLE_ARGS=\"...\"]"
@@ -94,6 +99,13 @@ help:
 	@echo "  baseline-profile            Generate the app baseline profile"
 	@echo "  tasks                       List available Gradle tasks"
 	@echo "  gradle-version              Print Gradle, Kotlin, and JVM versions"
+	@echo
+	@echo "CI runner on this PC (.github/runner/README.md):"
+	@echo "  ci-runner-up                Build and start the runner; the first start registers it"
+	@echo "  ci-runner-down              Stop the runner; it keeps its registration and caches"
+	@echo "  ci-runner-logs              Follow the runner's logs"
+	@echo "  ci-runner-status            Print the runner's state on GitHub and the CI_RUNNER variable"
+	@echo "  ci-runner-remove            Remove the runner from the repository and delete its volumes"
 
 setup:
 	bash scripts/setup-project.sh
@@ -210,3 +222,18 @@ tasks:
 
 gradle-version:
 	$(GRADLE) --version
+
+ci-runner-up:
+	bash scripts/ci-runner.sh up
+
+ci-runner-down:
+	bash scripts/ci-runner.sh down
+
+ci-runner-logs:
+	bash scripts/ci-runner.sh logs
+
+ci-runner-status:
+	bash scripts/ci-runner.sh status
+
+ci-runner-remove:
+	bash scripts/ci-runner.sh remove
