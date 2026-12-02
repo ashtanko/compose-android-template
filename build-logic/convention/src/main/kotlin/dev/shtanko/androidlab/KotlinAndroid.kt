@@ -20,7 +20,15 @@ internal fun Project.configureKotlinAndroid(
     val javaVersion = JavaVersion.toVersion(libs.findVersion("jvmTarget").get().requiredVersion)
 
     commonExtension.apply {
-        compileSdk = libs.findVersion("compileSdk").get().requiredVersion.toInt()
+        val compileSdkMajor = libs.findVersion("compileSdk").get().requiredVersion.toInt()
+        val compileSdkMinor = libs.findVersion("compileSdkMinor")
+            .map { it.requiredVersion.toInt() }
+            .orElse(0)
+        compileSdk {
+            version = release(compileSdkMajor) {
+                minorApiLevel = compileSdkMinor
+            }
+        }
 
         defaultConfig.apply {
             minSdk = libs.findVersion("minSdk").get().requiredVersion.toInt()
