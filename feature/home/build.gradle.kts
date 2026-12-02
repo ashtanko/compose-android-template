@@ -32,7 +32,6 @@ dependencies {
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.foundation.layout)
 
-    screenshotTestImplementation(project(":core:testing"))
 
     testImplementation(libs.truth)
 }
