@@ -89,6 +89,8 @@ androidxEspresso = "3.6.1"
 androidxSavedStateCompose = "1.5.0"
 
 compileSdk = "37"
+# Minor SDK release compiled against (Android 37.1); Compose 1.13 artifacts require it.
+compileSdkMinor = "1"
 minSdk = "24"
 benchmarkMinSdk = "28"
 targetSdk = "37"
