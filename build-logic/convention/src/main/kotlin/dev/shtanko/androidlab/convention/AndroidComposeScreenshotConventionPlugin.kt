@@ -10,7 +10,9 @@ import org.gradle.kotlin.dsl.configure
 
 /**
  * Runs the Compose Preview screenshot tests in `src/screenshotTest` as an AGP test suite against
- * the debug variant. Approved images live in `src/screenshotTestDefaultDebug/reference`.
+ * the debug variant. Approved images live in `src/screenshotTestDefaultDebug/reference`. The
+ * `android.experimental.enableScreenshotTest` and `android.experimental.testSuiteSupport` flags are
+ * set project-wide in `gradle.properties`.
  *
  * `validateDebugScreenshotTest` and `updateDebugScreenshotTest` stay available as aliases of the
  * suite's tasks, so `make verify`, `make screenshot-test`, and `make screenshot-record` keep their
@@ -21,13 +23,11 @@ class AndroidComposeScreenshotConventionPlugin : Plugin<Project> {
         with(target) {
             pluginManager.withPlugin("com.android.application") {
                 extensions.configure<ApplicationExtension> {
-                    experimentalProperties["android.experimental.enableScreenshotTest"] = true
                     configureScreenshotTestSuite(testOptions)
                 }
             }
             pluginManager.withPlugin("com.android.library") {
                 extensions.configure<LibraryExtension> {
-                    experimentalProperties["android.experimental.enableScreenshotTest"] = true
                     configureScreenshotTestSuite(testOptions)
                 }
             }
