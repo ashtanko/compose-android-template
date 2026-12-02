@@ -227,7 +227,7 @@ those values; the summary below intentionally avoids copying fast-changing versi
 - **Adaptive Layouts** — foldables and tablets via Material 3 Adaptive.
 - **Edge-to-Edge** — modern UI implementation by default.
 - **Baseline Profiles** — generated via `:benchmarks` for faster startup and smoother frames.
-- **Screenshot Testing** — automated adaptive UI regression with the Compose screenshot plugin.
+- **Screenshot Testing** — automated adaptive UI regression with Compose Preview screenshot tests, run as AGP test suites.
 - **Dependency Guard** — locks transitive dependency surface across builds.
 - **Opt-in Firebase and Play Publisher** — catalog entries and `app/build.gradle.kts` plugin and
   dependency lines are present but commented out; uncomment them once the project has its own

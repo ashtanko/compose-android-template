@@ -11,7 +11,6 @@ plugins {
     alias(libs.plugins.room) apply false
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.android.junit5) apply false
-    alias(libs.plugins.screenshot) apply false
     alias(libs.plugins.baselineprofile) apply false
     alias(libs.plugins.dependencyGuard) apply false
     alias(libs.plugins.spotless) apply false

@@ -112,8 +112,8 @@ project pattern changes.
 Do not regenerate screenshot, dependency, lint, or baseline-profile artifacts merely to make a
 verification task pass.
 
-Compose screenshot previews live in `src/screenshotTest`; approved images live in
-`src/screenshotTestDebug/reference`. `make verify` and `make screenshot-test` compare against those
+Compose screenshot previews live in `src/screenshotTest` and run as an AGP test suite; approved
+images live in `src/screenshotTestDefaultDebug/reference`. `make verify` and `make screenshot-test` compare against those
 images. Only `make screenshot-record` updates them, and every update requires visual review.
 
 Screen-level screenshots use the nine compact/medium/expanded width and height combinations from

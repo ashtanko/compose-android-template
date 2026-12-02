@@ -31,7 +31,6 @@ dependencies {
     implementation(libs.kotlinx.collections.immutable)
 
     testImplementation(libs.kotlinx.coroutines.test)
-    screenshotTestImplementation(project(":core:testing"))
 
     testImplementation(libs.truth)
 }

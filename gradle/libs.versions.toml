@@ -33,7 +33,7 @@ jacoco = "0.8.15"                           # https://mvnrepository.com/artifact
 composeDetekt = "0.4.28"                    # Detekt 1.23.8 compatibility: https://mrmans0n.github.io/compose-rules/detekt/
 formattingDetekt = "1.23.8"                 # https://mvnrepository.com/artifact/io.gitlab.arturbosch.detekt/detekt-formatting
 archCore = "2.2.0"                          # https://mvnrepository.com/artifact/androidx.arch.core/core-common
-screenshot = "0.0.1-alpha16"                # https://mvnrepository.com/artifact/com.android.compose.screenshot/screenshot-test-gradle-plugin
+screenshot = "0.0.1-alpha17"                # https://mvnrepository.com/artifact/com.android.tools.screenshot/screenshot-validation-api (engine of the AGP screenshot test suites)
 mockitoKotlin2 = "2.2.0"                    # https://github.com/mockito/mockito-kotlin
 okhttp = "5.4.0"                            # https://square.github.io/okhttp/changelogs/changelog
 retrofitKotlinxSerializationJson = "1.0.0"  # https://github.com/JakeWharton/retrofit2-kotlinx-serialization-converter
@@ -284,7 +284,6 @@ compose-guardPlugin = { group = "com.joetr.compose.guard", name = "com.joetr.com
 dependencyGuard-gradlePlugin = { group = "com.dropbox.dependency-guard", name = "dependency-guard", version.ref = "dependencyGuard" }
 hilt-gradlePlugin = { group = "com.google.dagger", name = "hilt-android-gradle-plugin", version.ref = "hilt" }
 android-junit5-gradlePlugin = { group = "de.mannodermaus.gradle.plugins", name = "android-junit5", version.ref = "android-junit5-plugin" }
-screenshot-gradlePlugin = { group = "com.android.compose.screenshot", name = "screenshot-test-gradle-plugin", version.ref = "screenshot" }
 baselineprofile-gradlePlugin = { group = "androidx.benchmark", name = "benchmark-baseline-profile-gradle-plugin", version.ref = "androidxMacroBenchmark" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
@@ -309,7 +308,6 @@ dependencyGuard = { id = "com.dropbox.dependency-guard", version.ref = "dependen
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }
-screenshot = { id = "com.android.compose.screenshot", version.ref = "screenshot" }
 baselineprofile = { id = "androidx.baselineprofile", version.ref = "androidxMacroBenchmark"}
 android-test = { id = "com.android.test", version.ref = "agp" }
 google-android-libraries-mapsplatform-secrets-gradle-plugin = { id = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin", version.ref = "googleAndroidLibrariesMapsplatformSecretsGradlePlugin" }

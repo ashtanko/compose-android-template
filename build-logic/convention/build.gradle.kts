@@ -69,7 +69,6 @@ dependencies {
     compileOnly(libs.dependencyGuard.gradlePlugin)
     compileOnly(libs.hilt.gradlePlugin)
     compileOnly(libs.android.junit5.gradlePlugin)
-    compileOnly(libs.screenshot.gradlePlugin)
     compileOnly(libs.baselineprofile.gradlePlugin)
 
     detektPlugins(libs.detekt.formatting)

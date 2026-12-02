@@ -304,6 +304,35 @@ validation; users run Android builds after extraction.
 **Review when:** The generator becomes portable to a trusted browser runtime, hosted builds gain an
 isolated job queue with quotas, or the deployment platform no longer supports the Python container.
 
+### AD-012: Screenshot tests run as AGP test suites
+
+**Status:** Accepted
+
+**Context:** Since the Android Gradle Plugin gained test suites (with screenshot engine
+0.0.1-alpha16), Compose Preview screenshot testing runs as an AGP test suite, which replaces the standalone
+`com.android.compose.screenshot` Gradle plugin. The standalone plugin is not published for engine
+0.0.1-alpha17, so the template could no longer follow the engine while using it.
+
+**Decision:** `androidlab.android.compose.screenshot` enables `android.experimental.testSuiteSupport`
+and configures a `screenshotTest` suite for the debug variant, with the validation API, Compose UI
+tooling, and `:core:testing` as suite dependencies. It registers `validateDebugScreenshotTest` and
+`updateDebugScreenshotTest` as aliases of `testDebugScreenshotTestDefaultTestSuite` and
+`updateDebugScreenshotTestDefaultTestSuite`. Approved images move to
+`src/screenshotTestDefaultDebug/reference`.
+
+**Alternatives:** Pinning the standalone plugin at 0.0.1-alpha16 was rejected because it freezes
+the engine on a deprecated integration. Renaming every caller to the test-suite task names was
+rejected because the Makefile, CI contract, setup wizard, and documentation already depend on the
+existing names.
+
+**Consequences:** The screenshot engine version is just the suite's `engineVersion`, so engine
+updates no longer require a plugin release. Modules no longer declare `screenshotTestImplementation`
+dependencies; the convention adds them to the suite. New engine versions can change rendering, so
+reference updates still need `make screenshot-record` and visual review.
+
+**Review when:** AGP test suites leave the experimental flag, or the suite task or reference
+directory names change.
+
 ## New decision template
 
 ```markdown
